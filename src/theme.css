@@ -186,3 +186,9 @@ body { font-feature-settings: "ss02" 1; }
   }
 }
 td.type, .type { color: var(--type-fg); }
+
+/* ---------- not-affiliated note, as in VCFA Ledger ---------- */
+.legal-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin: 0; }
+.legal-note a { color: inherit; }
+.app-legal { padding: 18px 28px 26px; border-top: 1px solid var(--border); margin-top: 30px; max-width: 1280px; }
+.lp-foot .legal-note { flex: 1 1 100%; }

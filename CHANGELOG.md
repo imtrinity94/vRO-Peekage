@@ -12,6 +12,13 @@ The version lives in `package.json` and is shown in the app's top bar.
 
 ---
 
+## 2026.17.3 (2026-12-13)
+
+### Changed
+- The not-affiliated note at the foot of every page now looks like VCFA Ledger's: small muted text under a thin rule, with spacing above.
+
+---
+
 ## 2026.17.2 (2026-12-13)
 
 ### Changed
