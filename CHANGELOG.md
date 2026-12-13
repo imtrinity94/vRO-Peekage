@@ -12,6 +12,24 @@ The version lives in `package.json` and is shown in the app's top bar.
 
 ---
 
+## 2026.15.0 (2026-12-13)
+
+### Changed
+- **A new look of its own, replacing the Orchestrator-style one.** vRO Peekage now uses the same design as its sister tool [VCFA Ledger](https://vcfa-ledger.vercel.app), in Peekage orange instead of Ledger's green:
+  - **Colours:** warm paper background, a light header with a fine rule instead of the navy band, and an orange accent (`#c2410c` light, `#f59a52` dark) for buttons, the active item and links. Dark mode has matching warm greys.
+  - **Shapes:** pill-shaped tabs, buttons and chips; rounded, inset items in the left tree; open tables; soft card corners.
+  - **Type:** IBM Plex Sans and IBM Plex Mono (SIL Open Font License) replace Clarity City, VMware's own UI font. The exported report and diagrams use Plex too.
+- **Original workflow schema icons.** All 37 icons (start, end, scriptable task, action, workflow, decision, switch, foreach, waits, events, logs, HTTP, error handler …) are a new set drawn for Peekage: simple line glyphs on rounded tiles, diamonds for decisions and filled circles for start, end and exception. The icons taken from the Orchestrator client are gone. Every item type still gets its own icon, so schemas read the same way.
+- **Schema colours:** "next" arrows and the selection highlight are orange instead of Orchestrator blue. Decision paths stay green and false or error paths red. The canvas matches the warm background. Items are still drawn at their saved positions.
+- The front-page example schema, the exported report and the browser theme colour follow the new palette.
+
+### Added
+- A fuller not-affiliated note, on the front page and at the foot of every package view, naming the Broadcom trademarks and stating that the look and icons are Peekage's own. The README has a matching "Design and trademarks" section.
+
+Every feature is unchanged: viewing, search, schema, runs, export, editing, re-signing, the Package Signer and the modernvroapi.in links.
+
+---
+
 ## 2026.14.2 (2026-11-19)
 
 ### Fixed

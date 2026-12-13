@@ -6,6 +6,7 @@ import App from "./App";
 import { installColumnResize } from "./lib/columnResize";
 import "./fonts.css";
 import "./styles.css";
+import "./theme.css";
 
 installColumnResize();
 

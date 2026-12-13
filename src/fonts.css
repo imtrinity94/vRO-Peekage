@@ -1,36 +1,7 @@
-/* Clarity City (c) VMware, Inc., SIL Open Font License 1.1. https://github.com/vmware/clarity-city */
-@font-face {
-  font-family: "Clarity City";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("@cds/city/Webfonts/WOFF2/ClarityCity-Regular.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Clarity City";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("@cds/city/Webfonts/WOFF2/ClarityCity-Medium.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Clarity City";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("@cds/city/Webfonts/WOFF2/ClarityCity-SemiBold.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Clarity City";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("@cds/city/Webfonts/WOFF2/ClarityCity-Bold.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Clarity City";
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("@cds/city/Webfonts/WOFF2/ClarityCity-ExtraBold.woff2") format("woff2");
-}
+/* IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1. https://github.com/IBM/plex */
+@font-face { font-family: "Peekage Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Peekage Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Peekage Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Peekage Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Peekage Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Peekage Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }

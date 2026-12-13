@@ -7,8 +7,8 @@ import { decodeText, isTextMime, langForMime } from "./parser";
 import { inventoryCsv, inventoryMarkdown } from "./inventory";
 import { ReportDocument, maskedValue, runOverlay } from "../components/Report";
 import { SchemaSvg, computeLayout, type RunOverlay } from "../components/SchemaDiagram";
-import cityRegular from "@cds/city/Webfonts/WOFF2/ClarityCity-Regular.woff2?inline";
-import cityBold from "@cds/city/Webfonts/WOFF2/ClarityCity-Bold.woff2?inline";
+import plexRegular from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?inline";
+import plexBold from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2?inline";
 
 /*
  * "Export everything": builds one zip per package, entirely in the browser.
@@ -26,7 +26,7 @@ import cityBold from "@cds/city/Webfonts/WOFF2/ClarityCity-Bold.woff2?inline";
 export type Progress = (done: number, total: number, label: string) => void;
 
 const EXT: Record<string, string> = { javascript: "js", python: "py", powershell: "ps1" };
-const FONT_CSS = `@font-face{font-family:"Clarity City";font-weight:400;src:url(${cityRegular}) format("woff2")}@font-face{font-family:"Clarity City";font-weight:700;src:url(${cityBold}) format("woff2")}`;
+const FONT_CSS = `@font-face{font-family:"Peekage Sans";font-weight:400;src:url(${plexRegular}) format("woff2")}@font-face{font-family:"Peekage Sans";font-weight:700;src:url(${plexBold}) format("woff2")}`;
 
 /** Render a React tree to static markup in the browser (no server renderer in the bundle). */
 function renderStatic(node: ReactNode): string {
@@ -289,9 +289,9 @@ ${body}
 }
 
 const REPORT_CSS = `
-:root{--ink:#1b2a32;--muted:#5b6b75;--line:#dde3e7;--soft:#f3f6f8;--navy:#0d233a;--blue:#0072a3;--purple:#6d3fc0}
+:root{--ink:#221c18;--muted:#6b645c;--line:#e3dfd4;--soft:#f5f3ee;--navy:#221c18;--blue:#c2410c;--purple:#6d3fc0}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:14px/1.55 "Clarity City",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.55 "Peekage Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .report{max-width:1100px;margin:0 auto;padding:0 32px 48px}
 a{color:var(--blue)}
 .mono,code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
@@ -317,7 +317,7 @@ table.compact td{padding:3px 8px;font-size:12px}
 td.desc{color:var(--muted);white-space:pre-wrap}
 table.io-out{width:auto}table.io-out th{padding-right:28px}
 .signature{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto}
-.schema{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fafcfd}.schema svg{display:block}
+.schema{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fbfaf6}.schema svg{display:block}
 figure.code{margin:8px 0 14px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 figure.code figcaption{font-size:12.5px;font-weight:700;padding:6px 12px;background:var(--soft);border-bottom:1px solid var(--line)}
 pre.hljs,pre.plain{margin:0;padding:10px 12px;background:#fbfcfd;overflow-x:auto;line-height:1.5;tab-size:4}

@@ -10,6 +10,7 @@ import { ElementView } from "./components/ElementView";
 import { SearchView } from "./components/SearchView";
 import { Landing } from "./components/Landing";
 import { SignTool } from "./components/SignTool";
+import { LEGAL_NOTE } from "./lib/legal";
 import { BackToTop } from "./components/BackToTop";
 import { APP_VERSION } from "./version";
 
@@ -441,6 +442,7 @@ function AppMain() {
             {view.kind === "search" && <SearchView pkg={pkg} onOpen={(id, term) => go({ kind: "element", id, term })} />}
             {view.kind === "element" && el && <ElementView key={el.id + (view.term ?? "")} el={el} pkg={pkg} onNav={(id) => go({ kind: "element", id })} term={view.term} />}
             {view.kind === "element" && !el && <p className="muted">Element not found in this package.</p>}
+            <footer className="app-legal"><p className="legal-note">{LEGAL_NOTE}</p></footer>
           </main>
         </div>
       )}

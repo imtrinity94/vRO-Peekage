@@ -1,0 +1,165 @@
+/* ==========================================================================
+   vRO Peekage visual identity, shared with VCFA Ledger (same shapes and type),
+   in Peekage orange. Loaded after styles.css. Warm paper, orange accent, light
+   header, pill tabs and navigation, open tables. Deliberately its own look,
+   not the Orchestrator client's.
+   ========================================================================== */
+
+:root {
+  --bg: #f5f4ef;
+  --panel: #ffffff;
+  --panel-2: #f1efe8;
+  --border: #e3dfd4;
+  --text: #221c18;
+  --muted: #6b645c;
+  --accent: #c2410c;
+  --accent-soft: #fdebdc;
+  --accent-ink: #ffffff;
+  --rule: #d6d1c4;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 0 rgb(34 28 24 / 0.04), 0 1px 3px rgb(34 28 24 / 0.05);
+
+  --topbar-bg: #fbfaf6;
+  --topbar-fg: #221c18;
+  --topbar-muted: #6b645c;
+  --topbar-hover: rgb(34 28 24 / 0.06);
+  --topbar-active: var(--accent-soft);
+  --topbar-border: var(--border);
+  --topbar-line: var(--rule);
+
+  --side-bg: #fbfaf6;
+  --side-border: var(--border);
+  --side-hover: rgb(34 28 24 / 0.05);
+  --side-active: var(--accent-soft);
+  --side-active-fg: var(--accent);
+  --side-active-bar: var(--accent);
+  --side-input: #ffffff;
+
+  --vx-blue: var(--accent);
+  --vx-blue-soft: var(--accent-soft);
+  --vx-line: #bdb7aa;
+  --vx-grid-line: var(--border);
+  --vx-grid-head: var(--panel-2);
+  --vx-req: #b4321f;
+  --vx-ink: var(--text);
+  --vx-help: var(--muted);
+}
+
+:root[data-theme="dark"] {
+  --bg: #141210;
+  --panel: #1c1916;
+  --panel-2: #24201c;
+  --border: #36302a;
+  --text: #ece8e3;
+  --muted: #9c958c;
+  --accent: #f59a52;
+  --accent-soft: #3a2314;
+  --accent-ink: #1f1007;
+  --rule: #463e36;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  --topbar-bg: #181512;
+  --topbar-fg: #ece8e3;
+  --topbar-muted: #9c958c;
+  --topbar-hover: rgb(255 255 255 / 0.06);
+  --side-bg: #181512;
+  --side-hover: rgb(255 255 255 / 0.05);
+  --side-input: var(--panel);
+  --vx-line: #5a5048;
+  --vx-req: #f08a78;
+  --topbar-active: var(--accent-soft);
+  --topbar-border: var(--border);
+  --topbar-line: var(--rule);
+  --side-border: var(--border);
+  --side-active: var(--accent-soft);
+  --side-active-fg: var(--accent);
+  --side-active-bar: var(--accent);
+  --vx-blue: var(--accent);
+  --vx-blue-soft: var(--accent-soft);
+  --vx-grid-line: var(--border);
+  --vx-grid-head: var(--panel-2);
+  --vx-ink: var(--text);
+  --vx-help: var(--muted);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141210;
+    --panel: #1c1916;
+    --panel-2: #24201c;
+    --border: #36302a;
+    --text: #ece8e3;
+    --muted: #9c958c;
+    --accent: #f59a52;
+    --accent-soft: #3a2314;
+    --accent-ink: #1f1007;
+    --rule: #463e36;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+    --topbar-bg: #181512;
+    --topbar-fg: #ece8e3;
+    --topbar-muted: #9c958c;
+    --topbar-hover: rgb(255 255 255 / 0.06);
+    --side-bg: #181512;
+    --side-hover: rgb(255 255 255 / 0.05);
+    --side-input: var(--panel);
+    --vx-line: #5a5048;
+    --vx-req: #f08a78;
+    --topbar-active: var(--accent-soft);
+    --topbar-border: var(--border);
+    --topbar-line: var(--rule);
+    --side-border: var(--border);
+    --side-active: var(--accent-soft);
+    --side-active-fg: var(--accent);
+    --side-active-bar: var(--accent);
+    --vx-blue: var(--accent);
+    --vx-blue-soft: var(--accent-soft);
+    --vx-grid-line: var(--border);
+    --vx-grid-head: var(--panel-2);
+    --vx-ink: var(--text);
+    --vx-help: var(--muted);
+  }
+}
+
+body { font-feature-settings: "ss02" 1; }
+::selection { background: var(--accent-soft); }
+
+/* ---------- header: light bar with a rule, not a dark band ---------- */
+.topbar { height: 58px; border-bottom: 1px solid var(--topbar-border); --brand-fg: var(--text); --bg: var(--topbar-bg); }
+.topbar .btn { border-color: var(--rule); border-radius: 999px; }
+.topbar .btn-ghost, .topbar .icon-btn { border-radius: 999px; }
+.topbar .pkg-name { background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; margin-left: 6px; font-size: 12.5px; }
+.topbar :focus-visible { outline-color: var(--accent); }
+
+/* ---------- section tabs: pills on a quiet strip ---------- */
+.tabs { gap: 4px; border-bottom: 0; padding: 3px; background: var(--panel-2); border-radius: 999px; width: fit-content; max-width: 100%; }
+.tab { border: 0; border-radius: 999px; padding: 5px 12px; }
+.tab.on { background: var(--panel); color: var(--text); box-shadow: var(--shadow); border-bottom-color: transparent; }
+
+/* ---------- left navigation: inset rounded items, no edge bar ---------- */
+.tree-item { border-radius: 6px; }
+.tree-item.on { box-shadow: none; }
+
+/* ---------- page headings and read-only marks ---------- */
+
+/* ---------- search, sort and fields: boxed, rounded ---------- */
+
+/* ---------- tables: open rows, no column rules ---------- */
+
+/* ---------- catalog cards: left-aligned, soft corners, quiet footer ---------- */
+
+/* ---------- cards, chips and buttons elsewhere ---------- */
+.card { border-radius: var(--radius); }
+.btn, .btn-ghost { border-radius: 999px; }
+.btn.primary { color: var(--accent-ink); }
+.chip { border-radius: 999px; }
+.callout { border-radius: var(--radius-sm); }
+
+/* ---------- not-affiliated note ---------- */
+
+/* region panel follows the theme */
+
+/* ---------- series colours ---------- */
+:root { --s1: #c2410c; --s2: #1d6b55; --s3: #4f6d8a; --s4: #8a5a7a; --track: #e9e6dd; }
+:root[data-theme="dark"] { --s1: #f59a52; --s2: #5cc49f; --s3: #8fb0cf; --s4: #c99abb; --track: #36302a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --s1: #f59a52; --s2: #5cc49f; --s3: #8fb0cf; --s4: #c99abb; --track: #36302a; } }
+.flow-step { border-color: var(--accent); }
+.flow-end { background: var(--accent); box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--accent); }

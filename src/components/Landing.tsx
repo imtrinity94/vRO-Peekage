@@ -2,6 +2,7 @@ import { useEffect, useState, type RefObject } from "react";
 import { CodeBlock } from "./CodeBlock";
 import { KindIcon } from "./Icons";
 import { VRO_ICONS } from "../lib/vroIcons";
+import { LEGAL_NOTE } from "../lib/legal";
 import type { PkgElement } from "../lib/types";
 
 const REPO = "https://github.com/imtrinity94/vRO-Package-Viewer";
@@ -52,9 +53,9 @@ function PeekBox() {
 
 const iconUri = (n: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(VRO_ICONS[n])}`;
 
-/** A tiny example drawn like the real schema view: Orchestrator icons, run path highlighted. */
+/** A tiny example of the schema view, with the run path highlighted. */
 function MiniSchema() {
-  const font = "'Clarity City', Arial, sans-serif";
+  const font = "'Peekage Sans', Arial, sans-serif";
   const nodes: { x: number; icon: string; label: string; time?: string; ran?: boolean; y?: number }[] = [
     { x: 20, icon: "start", label: "Start" },
     { x: 150, icon: "scriptable-task", label: "Run guest script", time: "5.96 s", ran: true },
@@ -65,22 +66,22 @@ function MiniSchema() {
   return (
     <svg className="mini-schema" viewBox="0 0 560 220" role="img" aria-label="Example workflow schema: start, a scriptable task that ran in 5.96 seconds, a decision, an end, and an unused exception path">
       <defs>
-        <pattern id="mini-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#cbd4d8" /></pattern>
-        {([["b", "#0079ad"], ["g", "#2e8540"], ["r", "#c92100"]] as const).map(([k, c]) => (
+        <pattern id="mini-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#ddd6ca" /></pattern>
+        {([["b", "#c2410c"], ["g", "#2f7d4f"], ["r", "#b4321f"]] as const).map(([k, c]) => (
           <marker key={k} id={`mini-${k}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill={c} /></marker>
         ))}
       </defs>
-      <rect width="560" height="220" rx="10" fill="#fafcfd" />
+      <rect width="560" height="220" rx="10" fill="#fbfaf6" />
       <rect width="560" height="220" rx="10" fill="url(#mini-dots)" />
-      <path d="M100 36 L148 36" stroke="#0079ad" strokeWidth="2.7" markerEnd="url(#mini-b)" />
-      <path d="M238 36 L288 36" stroke="#0079ad" strokeWidth="2.7" markerEnd="url(#mini-b)" />
-      <path d="M378 36 L428 36" stroke="#2e8540" strokeWidth="2.7" markerEnd="url(#mini-g)" />
-      <path d="M350 92 L350 114" stroke="#c92100" strokeWidth="2" strokeDasharray="5,5" opacity="0.35" markerEnd="url(#mini-r)" />
+      <path d="M100 36 L148 36" stroke="#c2410c" strokeWidth="2.7" markerEnd="url(#mini-b)" />
+      <path d="M238 36 L288 36" stroke="#c2410c" strokeWidth="2.7" markerEnd="url(#mini-b)" />
+      <path d="M378 36 L428 36" stroke="#2f7d4f" strokeWidth="2.7" markerEnd="url(#mini-g)" />
+      <path d="M350 92 L350 114" stroke="#b4321f" strokeWidth="2" strokeDasharray="5,5" opacity="0.35" markerEnd="url(#mini-r)" />
       {nodes.map((n) => {
         const y = n.y ?? 10;
         return (
           <g key={n.label} transform={`translate(${n.x},${y})`} opacity={n.y ? 0.35 : 1}>
-            {n.ran && <rect x="4" y="-4" width="112" height="86" rx="8" fill="rgba(46,133,64,0.10)" stroke="#2e8540" strokeWidth="1.2" />}
+            {n.ran && <rect x="4" y="-4" width="112" height="86" rx="8" fill="rgba(46,133,64,0.10)" stroke="#2f7d4f" strokeWidth="1.2" />}
             <image href={iconUri(n.icon)} x="40" y="0" width="40" height="40" />
             <text x="60" y="57" textAnchor="middle" fontSize="12" fontWeight="700" fill="#21333b" fontFamily={font}>{n.label}</text>
             {n.time && <text x="60" y="72" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1d6b2f" fontFamily={font}>{n.time}</text>}
@@ -264,9 +265,7 @@ export function Landing({ onPick, onOpenUrl, busy, error, dragging, scrollRef }:
       </section>
 
       <footer className="lp-foot">
-        <span>
-          vRO Peekage is an independent community tool and is not affiliated with or endorsed by Broadcom or VMware.
-        </span>
+        <p className="legal-note">{LEGAL_NOTE}</p>
         <a href={REPO} target="_blank" rel="noreferrer">Source on GitHub</a>
       </footer>
     </main>
