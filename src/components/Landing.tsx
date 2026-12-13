@@ -115,10 +115,10 @@ function FlowSteps() {
   );
 }
 
-/** Public sample: MIT-licensed example package by unbreakabl3 (clouddepth), from Mayank's fork. */
+/** Public sample: one of Mayank's own packages from the cloudblogger.co.in repo. */
 const SAMPLE_URL =
-  "https://github.com/imtrinity94/vmware_aria_orchestrator_examples/blob/main/general_examples/com.examples.vmware_aria_orchestrator_examples-1.0.63.package";
-const SAMPLE_SOURCE = "https://github.com/imtrinity94/vmware_aria_orchestrator_examples";
+  "https://github.com/imtrinity94/cloudblogger.co.in/blob/main/windows-custom-disks-vcfa/package/in.co.cloudblogger.windowscustomdisks_v1.1.0_20261129.package";
+const SAMPLE_SOURCE = "https://github.com/imtrinity94/cloudblogger.co.in/tree/main/windows-custom-disks-vcfa";
 
 function UrlBox({ onOpenUrl, busy }: { onOpenUrl: (url: string) => void; busy: boolean }) {
   const [url, setUrl] = useState("");
@@ -223,7 +223,7 @@ export function Landing({ onPick, onOpenUrl, busy, error, dragging, scrollRef }:
             <span className="lp-hint">or drop it anywhere on this page</span>
           </div>
           <p className="lp-sample-note">
-            The sample is <a href={SAMPLE_SOURCE} target="_blank" rel="noreferrer">vmware_aria_orchestrator_examples</a> by unbreakabl3 (MIT licence): a workflow, 11 actions, a configuration element and a resource element.
+            The sample is <a href={SAMPLE_SOURCE} target="_blank" rel="noreferrer">Windows custom disks for VCF Automation</a> from cloudblogger.co.in: 2 workflows, an action, a configuration element and 3 resource elements.
           </p>
           <UrlBox onOpenUrl={onOpenUrl} busy={busy} />
           {error && <div className="callout warn">{error}</div>}

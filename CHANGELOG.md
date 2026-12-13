@@ -12,6 +12,17 @@ The version lives in `package.json` and is shown in the app's top bar.
 
 ---
 
+## 2026.17.2 (2026-12-13)
+
+### Changed
+- **Try the sample** now opens one of Mayank's own packages from the [cloudblogger.co.in repo](https://github.com/imtrinity94/cloudblogger.co.in): `in.co.cloudblogger.windowscustomdisks_v1.1.0`, "Windows custom disks for VCF Automation". It has 2 workflows, an action, a configuration element and 3 resource elements, and the credit line under the buttons links to it.
+- **The Overview is centred** like VCFA Ledger's, at up to 1280px wide, instead of stretching across wide screens.
+
+### Fixed
+- Long values in Package metadata, such as the description, wrap between words instead of breaking words in the middle.
+
+---
+
 ## 2026.17.1 (2026-12-13)
 
 ### Changed

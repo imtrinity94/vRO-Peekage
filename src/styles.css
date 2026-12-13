@@ -826,3 +826,6 @@ th.num .th-sort { margin-left: auto; }
 /* long names and paths wrap instead of being cut off */
 .main table td { overflow-wrap: anywhere; }
 .main table td.nowrap { overflow-wrap: normal; }
+/* Overview has no sidebar: centre it like VCFA Ledger */
+.shell.no-side .main > * { max-width: 1280px; margin-left: auto; margin-right: auto; }
+.kv dd { word-break: normal; overflow-wrap: anywhere; }
