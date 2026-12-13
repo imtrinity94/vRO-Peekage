@@ -12,6 +12,14 @@ The version lives in `package.json` and is shown in the app's top bar.
 
 ---
 
+## 2026.16.1 (2026-12-13)
+
+### Changed
+- **The workflow schema is back to its previous look.** The icon set and colours from WDT4vRO return: blue "next" arrows and selection, green and red paths, and the light blue-grey canvas. This replaces the new icon set from 2026.15.0, and the front-page example schema matches. The rest of the 2026.15.0 design (orange theme, IBM Plex, light header) stays.
+- The not-affiliated note and the README no longer say the schema icons are Peekage's own.
+
+---
+
 ## 2026.16.0 (2026-12-13)
 
 ### Added

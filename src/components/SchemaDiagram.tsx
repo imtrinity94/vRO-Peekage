@@ -4,11 +4,12 @@ import { formatDuration } from "../lib/parser";
 import { VRO_ICONS } from "../lib/vroIcons";
 
 /*
- * Workflow schema: every item sits at the position saved in the workflow XML, so the layout
- * matches the author's own arrangement. The Start node sits at the workflow's own saved position.
- * Labels are plain 12px text under the icon; Start and End have no label. Arrows are thin
- * straight lines from icon centre to icon centre, trimmed 40px at each end.
- * Icons (lib/vroIcons.ts) and colours are Peekage's own, not the Orchestrator client's.
+ * Workflow schema drawn the way the Orchestrator client draws it: every item sits at the
+ * position saved in the workflow XML, 1:1, with the same per-type anchor offsets the client
+ * uses (measured against the 8.x/9.x client). The Start node sits at the workflow's own saved
+ * position. Labels are plain 12px text under the icon; Start and End have no label. Arrows are
+ * thin straight lines from icon centre to icon centre, trimmed 40px at each end.
+ * Icon set and colours come from wdt4vro (github.com/imtrinity94/wdt4vro).
  */
 
 export interface RunOverlay {
@@ -19,7 +20,7 @@ export interface RunOverlay {
   failed?: boolean;
 }
 
-/** Width of the label column under an icon. */
+/** Width of the label column under an icon (Orchestrator wraps at roughly this). */
 const LABEL_W = 116;
 const ICON = 40;
 const ICON_DECISION = 44;
@@ -27,7 +28,7 @@ const ICON_DECISION = 44;
 const TRIM = 40;
 const MARGIN = 40;
 
-/** Icon centre relative to the item's saved (x, y), per item type, so saved layouts line up. */
+/** Icon centre relative to the item's saved (x, y), per item type, as the Orchestrator client places them. */
 function anchor(kind: string): { dx: number; dy: number } {
   if (kind === "start") return { dx: -10, dy: 38 };
   if (kind === "end") return { dx: -10, dy: 128 };
@@ -36,19 +37,19 @@ function anchor(kind: string): { dx: number; dy: number } {
 }
 
 const C = {
-  canvas: "#fbfaf6",
-  dot: "#ddd6ca",
-  text: "#221c18",
-  muted: "#6b645c",
-  blue: "#c2410c",
-  green: "#2f7d4f",
-  switchDefault: "#3f9a63",
-  red: "#b4321f",
-  ran: "#2f7d4f",
-  ranFill: "rgba(47, 125, 79, 0.10)",
-  time: "#24613d",
-  failFill: "rgba(180, 50, 31, 0.10)",
-  select: "rgba(194, 65, 12, 0.12)",
+  canvas: "#fafcfd",
+  dot: "#cbd4d8",
+  text: "#21333b",
+  muted: "#565656",
+  blue: "#0079ad",
+  green: "#2e8540",
+  switchDefault: "#4CAF50",
+  red: "#c92100",
+  ran: "#2e8540",
+  ranFill: "rgba(46, 133, 64, 0.10)",
+  time: "#1d6b2f",
+  failFill: "rgba(201, 33, 0, 0.10)",
+  select: "rgba(0, 124, 187, 0.16)",
 };
 
 const iconUri = (name: string) =>
@@ -62,7 +63,7 @@ const PROTOTYPE_ICONS = new Set([
   "system-server-error", "http-post", "http-get",
 ]);
 
-/** Which icon an item gets (same rules as wdt4vro's getIconForNode). */
+/** Same icon rules as wdt4vro's getIconForNode. */
 function iconFor(it: WfItem): string {
   const type = it.type;
   if (type === "end") return it.endMode === "1" ? "exception" : "end";

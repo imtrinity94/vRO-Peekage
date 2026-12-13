@@ -90,6 +90,6 @@ vercel --prod
 
 ## Design and trademarks
 
-vRO Peekage has its own look, shared with its sister tool [VCFA Ledger](https://vcfa-ledger.vercel.app) and set in Peekage orange: warm paper background, light header, pill tabs, IBM Plex Sans and Mono (SIL Open Font License). The workflow schema icons in `src/lib/vroIcons.ts` are an original set drawn for Peekage. Neither the look nor the icons reproduce the Orchestrator client.
+vRO Peekage has its own look, shared with its sister tool [VCFA Ledger](https://vcfa-ledger.vercel.app) and set in Peekage orange: warm paper background, light header, pill tabs, IBM Plex Sans and Mono (SIL Open Font License). The workflow schema keeps the icon set and colours from [WDT4vRO](https://github.com/imtrinity94/wdt4vro) (`src/lib/vroIcons.ts`).
 
 vRO Peekage is an independent, community-made tool. It is not affiliated with, endorsed by or supported by Broadcom. VMware, vRealize Orchestrator, Aria Automation Orchestrator, VCF Operations Orchestrator and VMware Cloud Foundation are trademarks of Broadcom Inc. or its subsidiaries.

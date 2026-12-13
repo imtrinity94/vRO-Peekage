@@ -672,15 +672,15 @@ code, .mono, pre { font-family: var(--mono); }
 .wf-toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .wf-zoom { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
 .wf-zoom-val { min-width: 44px; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
-.wf-view { overflow: auto; max-height: 72vh; border: 1px solid var(--border); border-radius: 10px; background: #fbfaf6; cursor: grab; touch-action: pan-x pan-y; }
+.wf-view { overflow: auto; max-height: 72vh; border: 1px solid var(--border); border-radius: 10px; background: #fafcfd; cursor: grab; touch-action: pan-x pan-y; }
 .wf-view:active { cursor: grabbing; }
 .wf-node { cursor: pointer; outline: none; }
 .wf-node:hover .wf-hit { fill: rgba(0, 124, 187, 0.08); }
-.wf-node:focus-visible .wf-hit { stroke: #c2410c; stroke-width: 2; }
-.lg-wf-blue { border-color: #c2410c; }
-.lg-wf-green { border-color: #2f7d4f; }
-.lg-wf-red { border-color: #b4321f; border-top-style: dashed; }
-.lg-wf-ran { border-color: #2f7d4f; border-top-width: 6px; opacity: 0.5; }
+.wf-node:focus-visible .wf-hit { stroke: #0079ad; stroke-width: 2; }
+.lg-wf-blue { border-color: #0079ad; }
+.lg-wf-green { border-color: #2e8540; }
+.lg-wf-red { border-color: #c92100; border-top-style: dashed; }
+.lg-wf-ran { border-color: #2e8540; border-top-width: 6px; opacity: 0.5; }
 
 /* ---------- export everything ---------- */
 .export-card { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
