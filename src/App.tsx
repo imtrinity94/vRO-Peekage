@@ -367,7 +367,7 @@ function AppMain() {
       )}
       <header className="topbar">
         {pkg && (
-          <button className="btn-ghost only-mobile" onClick={() => setNavOpen(!navOpen)} aria-label="Toggle navigation">☰</button>
+          {view.kind !== "overview" && <button className="btn-ghost only-mobile" onClick={() => setNavOpen(!navOpen)} aria-label="Toggle navigation">☰</button>}
         )}
         <button className="brand" onClick={() => pkg && go({ kind: "overview" })}>
           <Logo size={30} /> <span className="brand-name"><b>vRO</b> Peekage</span>
@@ -447,8 +447,8 @@ function AppMain() {
             </button>
           ))}
         </nav>
-        <div className={`shell ${navOpen ? "nav-open" : ""}`}>
-          <Sidebar pkg={pkg} selected={view.kind === "element" ? el?.id : undefined} focusKind={activeKind} onSelect={(id) => go({ kind: "element", id })} />
+        <div className={`shell ${navOpen ? "nav-open" : ""}${view.kind === "overview" ? " no-side" : ""}`}>
+          {view.kind !== "overview" && <Sidebar pkg={pkg} selected={view.kind === "element" ? el?.id : undefined} focusKind={activeKind} onSelect={(id) => go({ kind: "element", id })} />}
           <main className="main" ref={mainRef}>
             {busy && <div className="callout">Reading package…</div>}
             {error && <div className="callout warn">{error}</div>}

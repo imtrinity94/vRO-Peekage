@@ -822,3 +822,7 @@ th.num .th-sort { margin-left: auto; }
 /* ---- sidebar follows the open tab ---- */
 .tree { position: relative; }
 .tree-group.focus > .tree-group-head { color: var(--accent); }
+.shell.no-side { grid-template-columns: 1fr; }
+/* long names and paths wrap instead of being cut off */
+.main table td { overflow-wrap: anywhere; }
+.main table td.nowrap { overflow-wrap: normal; }

@@ -12,6 +12,16 @@ The version lives in `package.json` and is shown in the app's top bar.
 
 ---
 
+## 2026.17.1 (2026-12-13)
+
+### Changed
+- **The Overview has no sidebar.** It uses the full width; the sidebar shows on type tabs, Search and element pages. The mobile menu button is hidden on the Overview too.
+
+### Fixed
+- **The inventory table no longer cuts off text.** It now has the full page width, and long names, folders and module paths wrap instead of being clipped.
+
+---
+
 ## 2026.17.0 (2026-12-13)
 
 ### Added
