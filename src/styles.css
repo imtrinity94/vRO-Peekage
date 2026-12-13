@@ -791,3 +791,5 @@ tr:hover .val-btn, .val-btn:focus-visible, .val-cell:has(.code-edited) .val-btn 
 .api-pop-row:first-of-type { border-top: 0; padding-top: 0; }
 .api-pop a { color: var(--accent, #c2410c); text-decoration: none; font-weight: 600; }
 .api-pop a:hover { text-decoration: underline; }
+.lp-sample-note { margin: -4px 0 0; font-size: 12px; color: var(--muted); }
+.lp-sample-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

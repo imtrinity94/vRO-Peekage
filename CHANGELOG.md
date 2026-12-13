@@ -12,6 +12,16 @@ The version lives in `package.json` and is shown in the app's top bar.
 
 ---
 
+## 2026.16.0 (2026-12-13)
+
+### Added
+- **Try the sample** button on the front page, next to "Choose a .package file", as in VCFA Ledger. It opens a public example package straight from GitHub through the existing open-from-link, so the address bar gets a shareable `?url=` link:
+  - `com.examples.vmware_aria_orchestrator_examples-1.0.63` from [imtrinity94/vmware_aria_orchestrator_examples](https://github.com/imtrinity94/vmware_aria_orchestrator_examples), a fork of unbreakabl3's examples (MIT licence)
+  - a workflow, 11 actions, a configuration element and a resource element
+- A small line under the buttons credits the sample's source and licence.
+
+---
+
 ## 2026.15.1 (2026-12-13)
 
 ### Changed

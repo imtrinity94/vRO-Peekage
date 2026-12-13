@@ -115,6 +115,11 @@ function FlowSteps() {
   );
 }
 
+/** Public sample: MIT-licensed example package by unbreakabl3 (clouddepth), from Mayank's fork. */
+const SAMPLE_URL =
+  "https://github.com/imtrinity94/vmware_aria_orchestrator_examples/blob/main/general_examples/com.examples.vmware_aria_orchestrator_examples-1.0.63.package";
+const SAMPLE_SOURCE = "https://github.com/imtrinity94/vmware_aria_orchestrator_examples";
+
 function UrlBox({ onOpenUrl, busy }: { onOpenUrl: (url: string) => void; busy: boolean }) {
   const [url, setUrl] = useState("");
   return (
@@ -212,8 +217,14 @@ export function Landing({ onPick, onOpenUrl, busy, error, dragging, scrollRef }:
             <button className="btn primary lp-btn" onClick={onPick} disabled={busy}>
               {busy ? "Reading package…" : "Choose a .package file"}
             </button>
+            <button className="btn lp-btn" onClick={() => onOpenUrl(SAMPLE_URL)} disabled={busy}>
+              Try the sample
+            </button>
             <span className="lp-hint">or drop it anywhere on this page</span>
           </div>
+          <p className="lp-sample-note">
+            The sample is <a href={SAMPLE_SOURCE} target="_blank" rel="noreferrer">vmware_aria_orchestrator_examples</a> by unbreakabl3 (MIT licence): a workflow, 11 actions, a configuration element and a resource element.
+          </p>
           <UrlBox onOpenUrl={onOpenUrl} busy={busy} />
           {error && <div className="callout warn">{error}</div>}
           <p className="lp-trust">
