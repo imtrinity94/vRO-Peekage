@@ -12,6 +12,13 @@ The version lives in `package.json` and is shown in the app's top bar.
 
 ---
 
+## 2026.16.2 (2026-12-13)
+
+### Changed
+- **Dark mode no longer looks orange all over.** Backgrounds, panels, borders and text use neutral greys instead of warm brown-greys. The orange highlight behind the active item and selected tabs is much fainter, and the accent orange is slightly softer. Orange now shows only where it means something: buttons, links and the active item. The browser's dark theme colour matches.
+
+---
+
 ## 2026.16.1 (2026-12-13)
 
 ### Changed
