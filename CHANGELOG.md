@@ -12,6 +12,13 @@ The version lives in `package.json` and is shown in the app's top bar.
 
 ---
 
+## 2026.15.1 (2026-12-13)
+
+### Changed
+- The word **Peek** in the front-page headline now uses the same orange accent as the rest of the site, instead of amber.
+
+---
+
 ## 2026.15.0 (2026-12-13)
 
 ### Changed
