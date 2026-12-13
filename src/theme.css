@@ -164,25 +164,25 @@ body { font-feature-settings: "ss02" 1; }
 .flow-step { border-color: var(--accent); }
 .flow-end { background: var(--accent); box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--accent); }
 
-/* ---------- element kinds and types: shades of Peekage orange ---------- */
+/* ---------- element kinds and types: cool colours that contrast with the orange accent ---------- */
 :root {
-  --k-workflow: #c2410c;
-  --k-action: #b45309;
-  --k-config: #9a3412;
-  --k-resource: #d97706;
-  --k-environment: #a16207;
-  --k-generic: #78716c;
-  --k-run: #c2410c;
-  --type-fg: #b45309;
+  --k-workflow: #0f766e;
+  --k-action: #3b5ba5;
+  --k-config: #6d5aa8;
+  --k-resource: #8a6a2f;
+  --k-environment: #2f7d4f;
+  --k-generic: #6b7280;
+  --k-run: #a23b72;
+  --type-fg: #3b5ba5;
 }
 :root[data-theme="dark"] {
-  --k-workflow: #ee9a5e; --k-action: #f3b06d; --k-config: #e08a5a; --k-resource: #f5c26b;
-  --k-environment: #d9b26a; --k-generic: #a8a29e; --k-run: #ee9a5e; --type-fg: #f3b06d;
+  --k-workflow: #5ec4b6; --k-action: #93abe6; --k-config: #b9a8ec; --k-resource: #d9b878;
+  --k-environment: #7fcf9e; --k-generic: #9ca3af; --k-run: #e58fbd; --type-fg: #93abe6;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --k-workflow: #ee9a5e; --k-action: #f3b06d; --k-config: #e08a5a; --k-resource: #f5c26b;
-    --k-environment: #d9b26a; --k-generic: #a8a29e; --k-run: #ee9a5e; --type-fg: #f3b06d;
+    --k-workflow: #5ec4b6; --k-action: #93abe6; --k-config: #b9a8ec; --k-resource: #d9b878;
+    --k-environment: #7fcf9e; --k-generic: #9ca3af; --k-run: #e58fbd; --type-fg: #93abe6;
   }
 }
 td.type, .type { color: var(--type-fg); }

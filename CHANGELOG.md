@@ -12,6 +12,21 @@ The version lives in `package.json` and is shown in the app's top bar.
 
 ---
 
+## 2026.16.4 (2026-12-13)
+
+### Changed
+- **Element icons and types now contrast with the orange accent** instead of being more orange. Each kind has its own muted, cool colour:
+  - workflows: teal
+  - actions: blue
+  - configuration elements: violet
+  - resource elements: bronze
+  - environments: green
+  - runs: plum
+
+  Types in parameter and attribute tables are blue. Light and dark mode each have their own shades. Orange stays the accent for buttons, links and the active item.
+
+---
+
 ## 2026.16.3 (2026-12-13)
 
 ### Changed
