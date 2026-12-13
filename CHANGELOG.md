@@ -12,6 +12,14 @@ The version lives in `package.json` and is shown in the app's top bar.
 
 ---
 
+## 2026.16.3 (2026-12-13)
+
+### Changed
+- **Element icons and types in orange shades.** The icons for workflows, actions, configuration elements, resource elements, environments and runs used blue, purple, teal, green and pink. They are now a family of orange and amber shades, still slightly different per kind, in the sidebar, overview cards, headings and inventory. Light and dark mode each have their own shades.
+- Types in parameter and attribute tables (`string`, `SecureString`, `ResourceElementCategory` …) are amber instead of purple. Syntax colours in scripts are unchanged.
+
+---
+
 ## 2026.16.2 (2026-12-13)
 
 ### Changed

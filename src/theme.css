@@ -163,3 +163,26 @@ body { font-feature-settings: "ss02" 1; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --s1: #ee9a5e; --s2: #5cc49f; --s3: #8fb0cf; --s4: #c99abb; --track: #303237; } }
 .flow-step { border-color: var(--accent); }
 .flow-end { background: var(--accent); box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--accent); }
+
+/* ---------- element kinds and types: shades of Peekage orange ---------- */
+:root {
+  --k-workflow: #c2410c;
+  --k-action: #b45309;
+  --k-config: #9a3412;
+  --k-resource: #d97706;
+  --k-environment: #a16207;
+  --k-generic: #78716c;
+  --k-run: #c2410c;
+  --type-fg: #b45309;
+}
+:root[data-theme="dark"] {
+  --k-workflow: #ee9a5e; --k-action: #f3b06d; --k-config: #e08a5a; --k-resource: #f5c26b;
+  --k-environment: #d9b26a; --k-generic: #a8a29e; --k-run: #ee9a5e; --type-fg: #f3b06d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --k-workflow: #ee9a5e; --k-action: #f3b06d; --k-config: #e08a5a; --k-resource: #f5c26b;
+    --k-environment: #d9b26a; --k-generic: #a8a29e; --k-run: #ee9a5e; --type-fg: #f3b06d;
+  }
+}
+td.type, .type { color: var(--type-fg); }
