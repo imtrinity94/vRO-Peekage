@@ -12,6 +12,22 @@ The version lives in `package.json` and is shown in the app's top bar.
 
 ---
 
+## 2026.17.0 (2026-12-13)
+
+### Added
+- **Section tabs, as in VCFA Ledger.** A pill tab strip under the top bar has **Overview** plus one tab per element type the package contains: Workflows, Actions, Configurations, Resources, Environments, Runs and Other. Each tab shows its count, and types with no items get no tab. Tabs have their own addresses (`#/type/action`), so Back and Forward work.
+- **Type tabs** list every element of that type in a sortable table with a filter box. The columns are name (with description), folder or module, version, a summary, lines of script and how many elements use it. Clicking a row opens the element.
+- **The sidebar follows the tabs.** Opening a type tab scrolls the sidebar to that type's section and marks its heading in orange; the rest of the list stays scrollable. Opening an element keeps its tab active and scrolls its row into view in the sidebar.
+- **A new Overview layout:**
+  - a summary strip: exported-from version, element count, lines of script, size and signer
+  - count tiles for each type in the package, which open that type's tab
+  - stat tiles: lines of script by language, workflow steps (with scriptable tasks and inputs), the longest script (opens it), actions not called from anywhere in the package, configuration values (with the SecureString count), total resource file size, and links between elements (with plug-ins used)
+
+### Changed
+- The Overview button moved from the top bar into the tab strip.
+
+---
+
 ## 2026.16.4 (2026-12-13)
 
 ### Changed

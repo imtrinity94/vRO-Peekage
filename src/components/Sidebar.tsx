@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { PackageInfo, PkgElement } from "../lib/types";
 import { KindIcon } from "./Icons";
 import { useEditsOptional } from "../lib/editsContext";
@@ -74,9 +74,27 @@ function FolderNode({ f, depth, selected, onSelect, forceOpen }: { f: Folder; de
   );
 }
 
-export function Sidebar({ pkg, selected, onSelect }: { pkg: PackageInfo; selected?: string; onSelect: (id: string) => void }) {
+export function Sidebar({ pkg, selected, focusKind, onSelect }: { pkg: PackageInfo; selected?: string; focusKind?: PkgElement["kind"]; onSelect: (id: string) => void }) {
   const [q, setQ] = useState("");
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const treeRef = useRef<HTMLDivElement>(null);
+
+  // A type tab is open: bring that type's section to the top of the list (the rest stays scrollable).
+  useEffect(() => {
+    if (!focusKind || selected) return;
+    setCollapsed((c) => (c[focusKind] ? { ...c, [focusKind]: false } : c));
+    requestAnimationFrame(() => {
+      const head = treeRef.current?.querySelector<HTMLElement>(`[data-kind="${focusKind}"]`);
+      const tree = treeRef.current;
+      if (head && tree) tree.scrollTo({ top: Math.max(0, head.offsetTop - 4), behavior: "smooth" });
+    });
+  }, [focusKind, selected]);
+
+  // An element is open: make sure its row is visible and highlighted.
+  useEffect(() => {
+    if (!selected) return;
+    requestAnimationFrame(() => treeRef.current?.querySelector<HTMLElement>(".tree-item.on")?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+  }, [selected]);
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return pkg.elements;
@@ -88,13 +106,13 @@ export function Sidebar({ pkg, selected, onSelect }: { pkg: PackageInfo; selecte
       <div className="side-search">
         <input className="input" placeholder="Filter by name, folder or ID…" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
-      <div className="tree">
+      <div className="tree" ref={treeRef}>
         {GROUPS.map((g) => {
           const els = filtered.filter((e) => e.kind === g.kind);
           if (!els.length) return null;
           const isCollapsed = collapsed[g.kind] && !q;
           return (
-            <div key={g.kind} className="tree-group">
+            <div key={g.kind} className={`tree-group${focusKind === g.kind ? " focus" : ""}`} data-kind={g.kind}>
               <button className="tree-group-head" onClick={() => setCollapsed({ ...collapsed, [g.kind]: !collapsed[g.kind] })} aria-expanded={!isCollapsed}>
                 <KindIcon kind={g.kind} /> <span className="tree-group-label">{g.label}</span> <span className="count">{els.length}</span>
                 <span className="caret right">{isCollapsed ? "▸" : "▾"}</span>

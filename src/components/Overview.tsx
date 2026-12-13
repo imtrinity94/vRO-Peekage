@@ -5,6 +5,7 @@ import { KindIcon } from "./Icons";
 import { StateChip } from "./RunView";
 import type { ExportState } from "../App";
 import { elementSummary as summary, inventoryCsv, inventoryMarkdown } from "../lib/inventory";
+import { KINDS, kindCounts, linesOf, type Kind } from "../lib/kinds";
 
 function dl(name: string, text: string, mime: string) {
   const url = URL.createObjectURL(new Blob([text], { type: mime }));
@@ -20,18 +21,43 @@ type SortKey = "kind" | "name" | "path" | "version";
 export function Overview({
   pkg,
   onNav,
+  onTab,
   onExport,
   exporting,
 }: {
   pkg: PackageInfo;
   onNav: (id: string) => void;
+  onTab: (kind: Kind) => void;
   onExport: () => void;
   exporting: ExportState | null;
 }) {
   const [sort, setSort] = useState<{ k: SortKey; dir: 1 | -1 }>({ k: "kind", dir: 1 });
   const m = pkg.meta;
   const runs = pkg.elements.filter((e) => e.kind === "run");
-  const counts = pkg.elements.reduce<Record<string, number>>((a, e) => ((a[e.kind] = (a[e.kind] ?? 0) + 1), a), {});
+  const counts = kindCounts(pkg);
+  const stats = useMemo(() => {
+    let steps = 0, tasks = 0, inputs = 0, attrs = 0, secure = 0, resBytes = 0, refs = 0, unused = 0;
+    let biggest: { id: string; name: string; lines: number } | undefined;
+    for (const e of pkg.elements) {
+      if (e.kind === "workflow") {
+        inputs += e.inputs.length;
+        for (const it of e.items) {
+          if (it.type !== "end") steps++;
+          if (it.script && !it.scriptModule) tasks++;
+        }
+      } else if (e.kind === "config") {
+        attrs += e.attributes.length;
+        secure += e.attributes.filter((a) => a.type === "SecureString").length;
+      } else if (e.kind === "resource") resBytes += e.size ?? 0;
+      else if (e.kind === "action" && !(pkg.usedBy.get(e.id.toLowerCase())?.size)) unused++;
+      refs += pkg.refs.get(e.id.toLowerCase())?.size ?? 0;
+      const n = linesOf(e);
+      if (n && (!biggest || n > biggest.lines)) biggest = { id: e.id, name: e.name, lines: n };
+    }
+    const plugins = (m["used-plugins"] ?? "").split(/[,;]/).map((x) => x.trim()).filter(Boolean).length;
+    return { steps, tasks, inputs, attrs, secure, resBytes, refs, unused, biggest, plugins };
+  }, [pkg, m]);
+  const signerCn = /CN=([^,]+)/.exec(m["pkg-signer"] ?? "")?.[1];
   const loc = useMemo(() => {
     const byLang: Record<string, number> = {};
     for (const e of pkg.elements) {
@@ -99,25 +125,68 @@ export function Overview({
         </section>
       )}
 
+      <div className="ov-strip">
+        <div><span>Exported from</span><strong>{m["vso-version"] ? `vRO ${m["vso-version"]}` : "unknown"}</strong></div>
+        <div><span>Elements</span><strong>{pkg.elements.length.toLocaleString()}</strong></div>
+        <div><span>Lines of script</span><strong>{Object.values(loc).reduce((a, b) => a + b, 0).toLocaleString()}</strong></div>
+        <div><span>Size</span><strong>{formatBytes(pkg.fileSize)}</strong></div>
+        <div><span>Signed by</span><strong className="ellipsis" title={m["pkg-signer"]}>{signerCn ?? (pkg.signed ? "yes" : "unsigned")}</strong></div>
+      </div>
+
       <div className="tiles">
-        {([
-          ["workflow", "Workflows"],
-          ["action", "Actions"],
-          ["config", "Config elements"],
-          ["resource", "Resource elements"],
-          ["environment", "Environments"],
-          ["run", "Workflow runs"],
-          ["generic", "Other"],
-        ] as const).filter(([k]) => counts[k] || k === "workflow" || k === "action").map(([k, label]) => (
-          <div key={k} className="tile">
-            <div className="tile-top"><KindIcon kind={k} size={16} /> {label}</div>
-            <div className="tile-num">{counts[k] ?? 0}</div>
-          </div>
+        {KINDS.filter((k) => counts[k.kind] > 0).map((k) => (
+          <button key={k.kind} className="tile tile-link" onClick={() => onTab(k.kind)} title={`Open the ${k.short} tab`}>
+            <div className="tile-top"><KindIcon kind={k.kind} size={16} /> {k.label}</div>
+            <div className="tile-num">{counts[k.kind].toLocaleString()}</div>
+          </button>
         ))}
+      </div>
+
+      <div className="tiles tiles-stats">
         <div className="tile">
           <div className="tile-top">Lines of script</div>
           <div className="tile-num">{Object.values(loc).reduce((a, b) => a + b, 0).toLocaleString()}</div>
-          <div className="tile-sub">{Object.entries(loc).map(([l, n]) => `${l} ${n.toLocaleString()}`).join(" · ")}</div>
+          <div className="tile-sub">{Object.entries(loc).map(([l, n]) => `${l} ${n.toLocaleString()}`).join(" · ") || "no scripts"}</div>
+        </div>
+        {counts.workflow > 0 && (
+          <div className="tile">
+            <div className="tile-top">Workflow steps</div>
+            <div className="tile-num">{stats.steps.toLocaleString()}</div>
+            <div className="tile-sub">{stats.tasks.toLocaleString()} scriptable tasks · {stats.inputs.toLocaleString()} inputs</div>
+          </div>
+        )}
+        {stats.biggest && (
+          <button className="tile tile-link" onClick={() => onNav(stats.biggest!.id)} title="Open it">
+            <div className="tile-top">Longest script</div>
+            <div className="tile-num">{stats.biggest.lines.toLocaleString()}</div>
+            <div className="tile-sub ellipsis">{stats.biggest.name}</div>
+          </button>
+        )}
+        {counts.action > 0 && (
+          <button className="tile tile-link" onClick={() => onTab("action")} title="Open the Actions tab">
+            <div className="tile-top">Actions not called here</div>
+            <div className="tile-num">{stats.unused.toLocaleString()}</div>
+            <div className="tile-sub">not used by any other element in this package</div>
+          </button>
+        )}
+        {counts.config > 0 && (
+          <div className="tile">
+            <div className="tile-top">Configuration values</div>
+            <div className="tile-num">{stats.attrs.toLocaleString()}</div>
+            <div className="tile-sub">{stats.secure ? `${stats.secure} SecureString` : "no SecureStrings"}</div>
+          </div>
+        )}
+        {counts.resource > 0 && (
+          <div className="tile">
+            <div className="tile-top">Resource files</div>
+            <div className="tile-num">{formatBytes(stats.resBytes)}</div>
+            <div className="tile-sub">in {counts.resource} resource element{counts.resource === 1 ? "" : "s"}</div>
+          </div>
+        )}
+        <div className="tile">
+          <div className="tile-top">Links between elements</div>
+          <div className="tile-num">{stats.refs.toLocaleString()}</div>
+          <div className="tile-sub">{stats.plugins ? `${stats.plugins} plug-in${stats.plugins === 1 ? "" : "s"} used` : "calls, bindings and nested workflows"}</div>
         </div>
       </div>
 

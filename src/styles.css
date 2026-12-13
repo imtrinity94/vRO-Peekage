@@ -793,3 +793,32 @@ tr:hover .val-btn, .val-btn:focus-visible, .val-cell:has(.code-edited) .val-btn 
 .api-pop a:hover { text-decoration: underline; }
 .lp-sample-note { margin: -4px 0 0; font-size: 12px; color: var(--muted); }
 .lp-sample-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---- section tabs (Overview + one per element type), as in VCFA Ledger ---- */
+.vtabs { display: flex; gap: 4px; padding: 8px 16px; background: var(--bg); border-bottom: 1px solid var(--border); overflow-x: auto; flex-shrink: 0; scrollbar-width: thin; }
+.vtab { border: 1px solid transparent; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13.5px; color: var(--muted); background: none; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.vtab:hover { color: var(--text); background: var(--panel); border-color: var(--border); }
+.vtab.on { color: var(--accent-ink, #fff); background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.vtab-n { font-size: 11.5px; font-variant-numeric: tabular-nums; opacity: 0.75; }
+.vtab.on .vtab-n { opacity: 0.9; }
+
+/* ---- overview ---- */
+.ov-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
+.ov-strip > div { padding: 12px 16px; display: flex; flex-direction: column; gap: 3px; min-width: 0; border-right: 1px solid var(--border); }
+.ov-strip > div:last-child { border-right: 0; }
+.ov-strip span { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.ov-strip strong { font-size: 15px; font-weight: 600; }
+.tile-link { font: inherit; color: inherit; text-align: left; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.tile-link:hover, .tile-link:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); outline: none; }
+.tiles-stats .tile-num { font-size: 22px; }
+.tile-sub.ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- type tab lists ---- */
+.tl-filter { flex: 1; max-width: 420px; }
+.tl-desc { font-weight: 400; margin-top: 2px; max-width: 520px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+th.num, td.num { text-align: right; }
+th.num .th-sort { margin-left: auto; }
+
+/* ---- sidebar follows the open tab ---- */
+.tree { position: relative; }
+.tree-group.focus > .tree-group-head { color: var(--accent); }

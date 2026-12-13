@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatBytes, parsePackage } from "./lib/parser";
 import { fetchPackage, shareLink } from "./lib/fetchPackage";
 import { EditsProvider, useEdits } from "./lib/editsContext";
@@ -11,20 +11,24 @@ import { SearchView } from "./components/SearchView";
 import { Landing } from "./components/Landing";
 import { SignTool } from "./components/SignTool";
 import { LEGAL_NOTE } from "./lib/legal";
+import { KINDS, isKind, kindCounts, type Kind } from "./lib/kinds";
+import { TypeList } from "./components/TypeList";
 import { BackToTop } from "./components/BackToTop";
 import { APP_VERSION } from "./version";
 
-type View = { kind: "overview" } | { kind: "search" } | { kind: "element"; id: string; term?: string };
+type View = { kind: "overview" } | { kind: "search" } | { kind: "type"; type: Kind } | { kind: "element"; id: string; term?: string };
 
 function readHash(): View {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h === "/search") return { kind: "search" };
+  const t = /^\/type\/([a-z]+)$/.exec(h);
+  if (t && isKind(t[1])) return { kind: "type", type: t[1] };
   const m = /^\/el\/([^?]+)(?:\?q=(.*))?$/.exec(h);
   if (m) return { kind: "element", id: m[1], term: m[2] || undefined };
   return { kind: "overview" };
 }
 function writeHash(v: View) {
-  const h = v.kind === "search" ? "#/search" : v.kind === "element" ? `#/el/${v.id}${v.term ? `?q=${encodeURIComponent(v.term)}` : ""}` : "#/";
+  const h = v.kind === "search" ? "#/search" : v.kind === "type" ? `#/type/${v.type}` : v.kind === "element" ? `#/el/${v.id}${v.term ? `?q=${encodeURIComponent(v.term)}` : ""}` : "#/";
   if (location.hash !== h) history.pushState(null, "", h);
 }
 
@@ -337,6 +341,9 @@ function AppMain() {
   );
 
   const el = view.kind === "element" && pkg ? pkg.byId.get(view.id.toLowerCase()) : undefined;
+  const counts = useMemo(() => (pkg ? kindCounts(pkg) : undefined), [pkg]) ?? ({} as Record<Kind, number>);
+  /** Tab shown as active: the open type, or the type of the open element. */
+  const activeKind: Kind | undefined = view.kind === "type" ? view.type : el?.kind;
 
   return (
     <div className="app">
@@ -376,7 +383,6 @@ function AppMain() {
               </svg>
               <span>Home</span>
             </button>
-            <button className={`btn-ghost ${view.kind === "overview" ? "on" : ""}`} onClick={() => go({ kind: "overview" })}>Overview</button>
             <button className={`btn-ghost ${view.kind === "search" ? "on" : ""}`} onClick={() => go({ kind: "search" })}>Search</button>
             <button
               className="btn-ghost export-btn"
@@ -432,19 +438,30 @@ function AppMain() {
       ) : !pkg ? (
         <Landing scrollRef={landingRef} onPick={() => inputRef.current?.click()} onOpenUrl={loadUrl} busy={busy} error={error} dragging={drag} />
       ) : (
+        <>
+        <nav className="vtabs" aria-label="Package sections">
+          <button className={`vtab ${view.kind === "overview" ? "on" : ""}`} onClick={() => go({ kind: "overview" })}>Overview</button>
+          {KINDS.filter((k) => counts[k.kind] > 0).map((k) => (
+            <button key={k.kind} className={`vtab ${activeKind === k.kind ? "on" : ""}`} onClick={() => go({ kind: "type", type: k.kind })}>
+              {k.short} <span className="vtab-n">{counts[k.kind].toLocaleString()}</span>
+            </button>
+          ))}
+        </nav>
         <div className={`shell ${navOpen ? "nav-open" : ""}`}>
-          <Sidebar pkg={pkg} selected={view.kind === "element" ? el?.id : undefined} onSelect={(id) => go({ kind: "element", id })} />
+          <Sidebar pkg={pkg} selected={view.kind === "element" ? el?.id : undefined} focusKind={activeKind} onSelect={(id) => go({ kind: "element", id })} />
           <main className="main" ref={mainRef}>
             {busy && <div className="callout">Reading package…</div>}
             {error && <div className="callout warn">{error}</div>}
             {showChanges && <ChangesPanel pkg={pkg} onClose={() => setShowChanges(false)} onNav={(id) => go({ kind: "element", id })} />}
-            {view.kind === "overview" && <Overview pkg={pkg} onNav={(id) => go({ kind: "element", id })} onExport={runExport} exporting={exporting} />}
+            {view.kind === "type" && counts[view.type] > 0 && <TypeList key={view.type} pkg={pkg} kind={view.type} onNav={(id) => go({ kind: "element", id })} />}
+            {view.kind === "overview" && <Overview pkg={pkg} onNav={(id) => go({ kind: "element", id })} onTab={(type) => go({ kind: "type", type })} onExport={runExport} exporting={exporting} />}
             {view.kind === "search" && <SearchView pkg={pkg} onOpen={(id, term) => go({ kind: "element", id, term })} />}
             {view.kind === "element" && el && <ElementView key={el.id + (view.term ?? "")} el={el} pkg={pkg} onNav={(id) => go({ kind: "element", id })} term={view.term} />}
             {view.kind === "element" && !el && <p className="muted">Element not found in this package.</p>}
             <footer className="app-legal"><p className="legal-note">{LEGAL_NOTE}</p></footer>
           </main>
         </div>
+        </>
       )}
       <BackToTop key={pkg ? "app" : "home"} target={pkg ? mainRef : landingRef} />
     </div>
