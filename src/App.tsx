@@ -366,8 +366,8 @@ function AppMain() {
         </div>
       )}
       <header className="topbar">
-        {pkg && (
-          {view.kind !== "overview" && <button className="btn-ghost only-mobile" onClick={() => setNavOpen(!navOpen)} aria-label="Toggle navigation">☰</button>}
+        {pkg && view.kind !== "overview" && (
+          <button className="btn-ghost only-mobile" onClick={() => setNavOpen(!navOpen)} aria-label="Toggle navigation">☰</button>
         )}
         <button className="brand" onClick={() => pkg && go({ kind: "overview" })}>
           <Logo size={30} /> <span className="brand-name"><b>vRO</b> Peekage</span>
