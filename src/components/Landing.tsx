@@ -276,8 +276,11 @@ export function Landing({ onPick, onOpenUrl, busy, error, dragging, scrollRef }:
       </section>
 
       <footer className="lp-foot">
+        <span>vRO Peekage · for Orchestrator 7.x, 8.x and 9.x packages</span>
+        <span>
+          Sister tool of <a href="https://vcfa-ledger.vercel.app/" target="_blank" rel="noreferrer">VCFA Ledger</a> · <a href={REPO} target="_blank" rel="noreferrer">Source on GitHub</a>
+        </span>
         <p className="legal-note">{LEGAL_NOTE}</p>
-        <a href={REPO} target="_blank" rel="noreferrer">Source on GitHub</a>
       </footer>
     </main>
   );

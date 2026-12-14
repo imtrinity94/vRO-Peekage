@@ -12,6 +12,13 @@ The version lives in `package.json` and is shown in the app's top bar.
 
 ---
 
+## 2026.17.4 (2026-12-14)
+
+### Added
+- The front-page footer says "Sister tool of VCFA Ledger" with a link, as VCFA Ledger's footer does for vRO Peekage. The product line ("vRO Peekage · for Orchestrator 7.x, 8.x and 9.x packages") and the GitHub link sit on the same row, and the not-affiliated note follows below.
+
+---
+
 ## 2026.17.3 (2026-12-13)
 
 ### Changed
